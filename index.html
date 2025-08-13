@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Multi-Page Love Caption (7 pages)</title>
+<style>
+  :root{
+    --bg:#fff5f0;
+    --card:#fff;
+    --accent1:#ff7a00;
+    --accent2:#ffb46b;
+    --muted:#cfa79b;
+    --radius:18px;
+    --shadow: 0 8px 20px rgba(0,0,0,0.08);
+    font-family: "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
+  }
+
+  html,body{height:100%;margin:0;background:linear-gradient(180deg,#fff5f0 0%, #fff9f6 100%);}
+  .wrap{min-height:100vh;display:flex;align-items:flex-start;justify-content:center;padding:20px 16px 40px;}
+  .card{
+    width:100%;
+    max-width:420px;
+    background:var(--card);
+    border-radius:26px;
+    padding:22px;
+    box-shadow:var(--shadow);
+    box-sizing:border-box;
+    position:relative;
+    overflow:hidden;
+  }
+
+  /* header art area */
+  .hero{
+    display:flex;
+    gap:12px;
+    align-items:center;
+    padding-bottom:8px;
+  }
+  .hero h1{margin:0;font-size:28px;color:#3b3b3b}
+  .hero p{margin:0;color:var(--muted);font-size:13px}
+
+  /* page container */
+  .page{
+    margin-top:14px;
+    min-height:320px;
+    display:none;
+    flex-direction:column;
+    gap:12px;
+  }
+  .page.active{display:flex;}
+
+  .content-box{
+    background:linear-gradient(90deg, rgba(255,250,248,1) 0%, rgba(255,247,244,1) 100%);
+    border-radius:16px;
+    padding:18px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+  }
+
+  /* Gradient animated text */
+  .rfb-text{
+    font-size:14px;
+    font-weight:600;
+    background: linear-gradient(270deg, red, fuchsia, blue, red);
+    background-size: 600% 600%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: rfb 6s ease infinite;
+  }
+  @keyframes rfb {
+    0% {background-position:0% 50%}
+    50% {background-position:100% 50%}
+    100% {background-position:0% 50%}
+  }
+
+  /* Large pill (login style) */
+  .primary-btn{
+    width:100%;
+    padding:14px 18px;
+    border-radius:40px;
+    border:0;
+    font-weight:700;
+    font-size:18px;
+    color:#fff;
+    cursor:pointer;
+    background: linear-gradient(90deg, var(--accent1), var(--accent2));
+    box-shadow: 0 6px 18px rgba(255,122,0,0.18);
+  }
+  .primary-btn:active{transform:translateY(1px)}
+
+  /* bottom controls area */
+  .bottom{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-top:14px;
+  }
+  .page-indicator{
+    font-size:13px;
+    color:#b86c2e;
+    font-weight:600;
+  }
+
+  /* small progress dots */
+  .dots{display:flex;gap:6px;align-items:center}
+  .dot{
+    width:8px;height:8px;border-radius:50%;
+    background: #ffe6d8;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.4);
+  }
+  .dot.active{background:linear-gradient(90deg,var(--accent1),var(--accent2))}
+
+  /* example placeholder content */
+  .title{font-size:20px;margin:0;color:#333}
+
+  /* responsive tweaks for small screens */
+  @media (max-width:420px){
+    .card{padding:18px;border-radius:20px}
+    .hero h1{font-size:24px}
+    .primary-btn{font-size:16px;padding:12px}
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" role="application" aria-label="Multi page view">
+      <div class="hero">
+        <div>
+          <h1>Kolixa!</h1>
+          <p>I Love you kolixa 🥰</p>
+        </div>
+        <div style="margin-left:auto">
+          <svg width="56" height="56" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="48" height="48" rx="12" fill="url(#g)"/>
+            <defs>
+              <linearGradient id="g" x1="0" x2="1">
+                <stop offset="0" stop-color="#ffa14a"/>
+                <stop offset="1" stop-color="#ff7a00"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+      </div>
+
+      <!-- pages container -->
+      <div id="pages">
+        <div class="page active" data-page="1">
+          <div class="content-box">
+            <h2 class="title">𝗠𝘆 𝗟𝗼𝘃𝗲</h2>
+            <p class="rfb-text">𝗜 𝗟𝗢𝗩𝗘 𝗬𝗢𝗨 𝗞𝗢𝗟𝗜𝗫𝗔</p>
+          </div>
+        </div>
+
+        <div class="page" data-page="2">
+          <div class="content-box">
+            <h2 class="title">𝗠𝘆 𝗟𝗼𝘃𝗲</h2>
+            <p class="rfb-text">𝗜 𝗠𝗜𝗦𝗦 𝗬𝗢𝗨 𝗝𝗔𝗔𝗡 𝗣𝗔𝗞𝗛𝗜</p>
+          </div>
+        </div>
+
+        <div class="page" data-page="3">
+          <div class="content-box">
+            <h2 class="title">Page 3</h2>
+            <p class="rfb-text">তুমি কাছে থাকলেই পৃথিবীটা স্বর্গ হয়ে যায় 🌸</p>
+          </div>
+        </div>
+
+        <div class="page" data-page="4">
+          <div class="content-box">
+            <h2 class="title">Page 4</h2>
+            <p class="rfb-text">তুমি আমার জীবনের সবচেয়ে সুন্দর অধ্যায় 📖</p>
+          </div>
+        </div>
+
+        <div class="page" data-page="5">
+          <div class="content-box">
+            <h2 class="title">Page 5</h2>
+            <p class="rfb-text">তোমার ভালোবাসায় আমার সমস্ত দুঃখ হারিয়ে যায় 🌈</p>
+          </div>
+        </div>
+
+        <div class="page" data-page="6">
+          <div class="content-box">
+            <h2 class="title">Page 6</h2>
+            <p class="rfb-text">তুমি আমার অনন্ত প্রার্থনার উত্তর 🙏</p>
+          </div>
+        </div>
+
+        <div class="page" data-page="7">
+          <div class="content-box">
+            <h2 class="title">Page 7</h2>
+            <p class="rfb-text">তুমি চিরদিন আমার, আমি চিরদিন তোমার ❤️</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- bottom controls -->
+      <div class="bottom">
+        <div style="flex:1">
+          <div class="page-indicator" id="pageText">Page 1 of 7</div>
+          <div class="dots" aria-hidden="true" id="dots"></div>
+        </div>
+        <div style="width:44%">
+          <button id="nextBtn" class="primary-btn" aria-label="Next">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  (function(){
+    const total = 7;
+    let current = 1;
+    const pages = document.querySelectorAll('.page');
+    const nextBtn = document.getElementById('nextBtn');
+    const pageText = document.getElementById('pageText');
+    const dotsWrap = document.getElementById('dots');
+
+    for(let i=1;i<=total;i++){
+      const d = document.createElement('div');
+      d.className = 'dot' + (i===1?' active':'');
+      d.dataset.page = i;
+      d.style.cursor = 'pointer';
+      d.addEventListener('click', ()=> goToPage(i));
+      dotsWrap.appendChild(d);
+    }
+
+    function showPage(n){
+      pages.forEach(p=> p.classList.toggle('active', Number(p.dataset.page)===n));
+      pageText.textContent = 'Page ' + n + ' of ' + total;
+      document.querySelectorAll('.dot').forEach(d=> d.classList.toggle('active', Number(d.dataset.page)===n));
+      nextBtn.textContent = (n === total) ? 'Finish' : 'Next';
+    }
+
+    function goToPage(n){
+      if(n<1) n=1;
+      if(n>total) n=total;
+      current = n;
+      showPage(current);
+    }
+
+    nextBtn.addEventListener('click', ()=>{
+      if(current < total){
+        current++;
+        showPage(current);
+      } else {
+        alert('Finished — তোমার ভালোবাসার বার্তা শেষ হলো 💖');
+      }
+    });
+
+    let startX = null;
+    const container = document.getElementById('pages');
+    container.addEventListener('touchstart', e=> { startX = e.touches[0].clientX; }, {passive:true});
+    container.addEventListener('touchend', e=>{
+      if(startX === null) return;
+      const endX = e.changedTouches[0].clientX;
+      const dx = endX - startX;
+      if(Math.abs(dx) > 40){
+        if(dx < 0 && current < total) { current++; showPage(current); }
+        else if(dx > 0 && current > 1) { current--; showPage(current); }
+      }
+      startX = null;
+    }, {passive:true});
+
+    showPage(1);
+    window.goToPage = goToPage;
+  })();
+</script>
+</body>
+</html>
